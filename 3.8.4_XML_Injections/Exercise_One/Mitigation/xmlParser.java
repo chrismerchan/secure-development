@@ -3,7 +3,7 @@ import java.lang.Exception;
 import org.xml.sax.InputSource;
 import org.xml.sax.*;
 import java.io.IOException;
-import java.util.concurrent.*;
+import javax.xml.parsers.*;
 
 /*
  * This xmlParser class uses Java XMLReader interface to parse an XML file.
@@ -14,7 +14,6 @@ import java.util.concurrent.*;
  * The whole process only processes the content of the XML file without creating an object 
  * to store it.  
  */
-
 public class xmlParser{
 
     public static void main(String[] args) {
@@ -22,7 +21,11 @@ public class xmlParser{
 
             if(args.length != 1) throw new IOException("Need a valid xml file name.");
 
-            XMLReader xmlReader = XMLReaderFactory.createXMLReader();
+            SAXParserFactory parserFactory = SAXParserFactory.newInstance();
+
+            SAXParser parser = parserFactory.newSAXParser();
+
+            XMLReader xmlReader = parser.getXMLReader();
 
             xmlReader.setContentHandler(new MyContentHandler());
 
